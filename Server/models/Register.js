@@ -13,7 +13,8 @@ const registerSchema = new mongoose.Schema({
 
     email: {
         type: String,
-        required: true
+        required: true,
+        unique: true, // one application per email until the old one expires
     },
 
     yop: {
@@ -31,10 +32,10 @@ const registerSchema = new mongoose.Schema({
         required: true
     },
     createdAt: {
-		type: Date,
-		default: Date.now,
-		expires: 60 * 60 * 24 * 90, // The document will be automatically deleted after 5 minutes of its creation time
-	},
+        type: Date,
+        default: Date.now,
+        expires: 60 * 60 * 24 * 90, // MongoDB deletes the application after 90 days
+    },
 })
 
 module.exports = mongoose.model('Register', registerSchema);

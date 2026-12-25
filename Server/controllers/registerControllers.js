@@ -1,45 +1,22 @@
 const Register = require('../models/Register');
+const { checkRegister } = require('../validation');
 
-exports.createRegister = async (req,res) => {
+const DUPLICATE_KEY = 11000;
+
+exports.createRegister = async (req, res) => {
+    const { values, errors, ok } = checkRegister(req.body);
+    if (!ok) {
+        return res.status(400).json({ success: false, message: 'Please correct the form.', errors });
+    }
+
     try {
-        console.log('Request Body:', req.body);
-        const { fullName, department, email, yop, domain, driveLink } = req.body;
-        if(!fullName || !email || !department || !yop || !domain || !driveLink){
-            return res.status(400).json({
-                success:false,
-                message:'Fill the reqd credentials'
-            })
-        }
-
-        const existUser = await Register.findOne({ email });
-        if(existUser){
-            return res.status(400).json({
-                success: false,
-                message: "You can apply again after 90 days from last registered"
-            })
-        }
-
-        const register = await Register.create({
-            fullName,
-            email,
-            department,
-            yop,
-            domain,
-            driveLink
-        })
-
-        return res.status(200).json({
-            success:true,
-            register,
-            message:"Contact form api denied"
-        })
-
+        await Register.create(values);
     } catch (error) {
-        console.log('Error ->', error);
-        
-        return res.status(500).json({
-            success:false,
-            message:"Server side Error"
+        if (error.code !== DUPLICATE_KEY) throw error;
+        return res.status(409).json({
+            success: false,
+            message: 'This email has already applied. You can apply again 90 days after your last application.',
         });
     }
-}
+    return res.status(201).json({ success: true, message: 'Your application has been received.' });
+};

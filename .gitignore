@@ -1,2 +1,7 @@
-# .gitignore
-/server/.env
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+desktop.ini
+*.log

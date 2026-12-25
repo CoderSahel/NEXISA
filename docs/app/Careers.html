@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careers | Nexisa</title>
+  <meta name="description" content="Apply to join the Nexisa team.">
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="careers.css?v=1" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="assets/img/Logo/nexisa.png" alt="Nexisa home" width="141" height="80"></a>
+    <a href="index.html">Back to the site</a>
+  </header>
+
+  <main>
+    <h1>Careers</h1>
+    <p>Join our team! We're always on the lookout for talented individuals who are passionate about technology and innovation. Tell us about yourself and show us something you made.</p>
+    <p id="how">All fields are required.</p>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" maxlength="100" autocomplete="name" aria-describedby="fullName-error" required>
+        <p class="field-error" id="fullName-error"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" maxlength="254" autocomplete="email" aria-describedby="email-error" required>
+        <p class="field-error" id="email-error"></p>
+      </div>
+      <div class="field">
+        <label for="department">Department</label>
+        <input type="text" id="department" name="department" maxlength="100" autocomplete="off" aria-describedby="department-error" required>
+        <p class="field-error" id="department-error"></p>
+      </div>
+      <div class="field">
+        <label for="yop">Passing-out year</label>
+        <input type="text" id="yop" name="yop" maxlength="4" autocomplete="off" inputmode="numeric" placeholder="2026" aria-describedby="yop-error" required>
+        <p class="field-error" id="yop-error"></p>
+      </div>
+      <div class="field">
+        <label for="domain">Domain you are applying for</label>
+        <select id="domain" name="domain" aria-describedby="domain-error" required>
+          <option value="">Choose a domain</option>
+          <option>AI/ML</option>
+          <option>Backend Developer</option>
+          <option>App Developer</option>
+        </select>
+        <p class="field-error" id="domain-error"></p>
+      </div>
+      <div class="field">
+        <label for="driveLink">Link to a project you made</label>
+        <input type="url" id="driveLink" name="driveLink" maxlength="500" autocomplete="off" placeholder="https://" aria-describedby="driveLink-error" required>
+        <p class="field-error" id="driveLink-error"></p>
+      </div>
+      <button type="submit">Send application</button>
+      <p id="status" role="status"></p>
+    </form>
+    <p>You can also use our <a href="https://forms.gle/nbhhbXGrpxbsQKw58" target="_blank" rel="noopener">Google Form</a>. It may ask you to sign in to Google.</p>
+  </main>
+
+  <footer>
+    <p><strong>Nexisa</strong><br>Kolkata, West Bengal<br>+91 9432323039<br><a href="mailto:aneek@nexisa.co.in">aneek@nexisa.co.in</a></p>
+  </footer>
+
+  <script src="config.js?v=1"></script>
+  <script src="validation.js?v=1"></script>
+  <script src="careers.js?v=1"></script>
+</body>
+</html>
