@@ -1,5 +1,5 @@
 // The rules for the two public forms.
-// docs/app/validation.js is an exact copy for the browser, and a test compares them.
+// website/validation.js is an exact copy for the browser, and a test compares them.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.NexisaValidation = factory();

@@ -107,5 +107,5 @@ test('reports whether the database is connected', () => request(app).get('/healt
 
 test('the website uses the same rules as the server', () => {
     const read = (...parts) => fs.readFileSync(path.join(__dirname, '..', ...parts), 'utf8');
-    assert.equal(read('..', 'docs', 'app', 'validation.js'), read('validation.js'));
+    assert.equal(read('..', 'website', 'validation.js'), read('validation.js'));
 });

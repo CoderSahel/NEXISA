@@ -10,17 +10,9 @@ header > p, section > p, dl, section > ul { max-width: 42rem; }
 .logo img { padding: .4rem .8rem; border-radius: .75rem; background: #fff; box-sizing: content-box; }
 h1 { max-width: 18em; margin: 0; font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.15; }
 h2 { margin: 2rem 0 .5rem; line-height: 1.25; }
-h3 { margin: 0; }
 a { color: var(--link); }
-.button, button { display: inline-block; margin-right: 1rem; padding: .7rem 1.2rem; border: 0; border-radius: .5rem; background: #b3136f; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.columns { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); margin-top: 1rem; }
-.answer { min-width: 0; padding: 1.25rem; border-left: 4px solid #1d74bd; background: var(--soft); }
-form { display: grid; gap: .75rem; align-content: start; }
-label { font-weight: 600; }
-input, select { display: block; width: 100%; margin-top: .2rem; padding: .6rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--bg); color: inherit; font: inherit; }
-button { justify-self: start; }
-#meaning { font-weight: 700; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; }
+.button { display: inline-block; margin-right: 1rem; padding: .7rem 1.2rem; border: 0; border-radius: .5rem; background: #b3136f; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; padding: 1rem; border-radius: .5rem; background: var(--soft); }
 dt { font-weight: 700; }
 dd { margin: 0 0 1rem; }
 :focus-visible { outline: 3px solid #1d8fe8; outline-offset: 2px; }

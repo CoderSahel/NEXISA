@@ -5,47 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXISA project</title>
 <meta name="description" content="A company website with a contact form, a careers form and the server that stores applications.">
-<link rel="icon" href="app/assets/img/favicon.png">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
-  <p class="logo"><img src="app/assets/img/Logo/nexisa.png" alt="Nexisa" width="141" height="80"></p>
+  <p class="logo"><img src="img/nexisa.png" alt="Nexisa" width="141" height="80"></p>
   <h1>A company website, and the server behind its forms</h1>
-  <p>Nexisa is an IT services and training company in Kolkata. This project has its website and a small server that checks and stores job applications.</p>
-  <p><a class="button" href="app/index.html">Open the website</a> <a href="https://github.com/CoderSahel/NEXISA">See the code</a></p>
+  <p>Nexisa is an IT services and training company in Kolkata. This project has a website made for the company in 2024 and a small server that checks and stores job applications.</p>
+  <p><a class="button" href="https://github.com/CoderSahel/NEXISA">See the code</a> <a href="https://nexisa.co.in">Today\'s company site</a></p>
 </header>
 <main>
-  <section>
-    <h2>Try the application check</h2>
-    <p>Fill in the form as an applicant would. You see what the server would answer. It runs the server's own rules in this page: <strong>nothing is sent or saved</strong>.</p>
-    <div class="columns">
-      <form id="form" novalidate>
-        <label>Full name <input name="fullName" value="Asha Roy" autocomplete="off"></label>
-        <label>Email <input name="email" value="asha@example.com" autocomplete="off"></label>
-        <label>Department <input name="department" value="Computer Science" autocomplete="off"></label>
-        <label>Passing-out year <input name="yop" value="2026" autocomplete="off"></label>
-        <label>Domain
-          <select name="domain"><option>AI/ML</option><option>Backend Developer</option><option>App Developer</option></select>
-        </label>
-        <label>Project link <input name="driveLink" value="https://example.com/my-project" autocomplete="off"></label>
-        <button>Check this application</button>
-      </form>
-      <div class="answer">
-        <h3>Server's answer</h3>
-        <p id="meaning" role="status">Nothing checked yet.</p>
-        <pre id="reply" tabindex="0" hidden></pre>
-        <p>Things to try: press the button twice, use the year 26, or remove <code>https://</code> from the link.</p>
-      </div>
-    </div>
-  </section>
   <section>
     <h2>Where each form goes</h2>
     <dl>
       <dt>Contact form</dt>
       <dd>Sent through Web3Forms, a service that turns forms into email. This is the real company form, so please don't send test messages.</dd>
       <dt>Careers form</dt>
-      <dd>Sent to the project's server when one is set up. The published copy has no server, so the form prepares an email that you send yourself, and it says so.</dd>
+      <dd>Sent to the project's server when one is set up. No server is running now, so the form prepares an email that you send yourself, and it says so.</dd>
     </dl>
   </section>
   <section>
@@ -58,12 +35,23 @@
     <p>There is no admin page: applications are read directly in the database.</p>
   </section>
   <section>
+    <h2>Run it yourself</h2>
+    <p>The website and server are not hosted here. You need Python and Node.js 20.19 or newer. The server's first start downloads a temporary copy of MongoDB.</p>
+    <pre tabindex="0"><code>git clone https://github.com/CoderSahel/NEXISA.git
+cd NEXISA
+python3 -m http.server 5500 -d website
+
+# in a second terminal
+cd NEXISA/Server
+npm install
+npm run demo</code></pre>
+    <p>Then open <code>http://localhost:5500</code>.</p>
+  </section>
+  <section>
     <h2>Built with</h2>
     <p>Express and MongoDB for the server. The website uses Bootstrap and the Techie template by <a href="https://bootstrapmade.com/">BootstrapMade</a>.</p>
     <p>Made by Sahel Bej, Omkar Abhishek Jha and Md. Asham Imad.</p>
   </section>
 </main>
-<script src="app/validation.js?v=1"></script>
-<script src="demo.js?v=1"></script>
 </body>
 </html>

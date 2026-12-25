@@ -3,27 +3,27 @@
 The website of Nexisa, an IT services and training company in Kolkata, and a small server for its contact and careers forms.
 
 - **Project website:** https://codersahel.github.io/NEXISA/
-- **The company site itself:** https://codersahel.github.io/NEXISA/app/
+- **The company's current site:** https://nexisa.co.in (a newer site, not this code)
 
 ## What is where
 
 | Folder | Contents |
 |---|---|
-| `docs/app/` | The company website. Plain HTML, CSS and JavaScript, no build step |
+| `website/` | The company website. Plain HTML, CSS and JavaScript, no build step |
 | `docs/` | The page that explains this project |
 | `Server/` | Express and MongoDB server for the forms |
 
 ## How the forms work
 
 - The **contact form** goes through [Web3Forms](https://web3forms.com), which emails it to the company. The access key in the page is meant to be public.
-- The **careers form** goes to the server, if `docs/app/config.js` has its address. That setting is empty now, so the form prepares an email that the applicant sends. It never says "sent" unless a server confirmed it.
+- The **careers form** goes to the server, if `website/config.js` has its address. That setting is empty now, so the form prepares an email that the applicant sends. It never says "sent" unless a server confirmed it.
 
 ## Run it
 
-Website, at `http://localhost:5500/app/`:
+Website, at `http://localhost:5500`:
 
 ```bash
-python3 -m http.server 5500 -d docs
+python3 -m http.server 5500 -d website
 ```
 
 Server, with Node.js 20.19 or newer:
@@ -34,13 +34,13 @@ npm install
 npm run demo   # temporary database, wiped when you stop it
 ```
 
-The first run downloads a copy of MongoDB. The server uses port 5000, which AirPlay often holds on a Mac: use `PORT=5050 npm run demo` there. To connect the two, set `NEXISA_API_URL` in `docs/app/config.js` to the server's address.
+The first run downloads a copy of MongoDB. The server uses port 5000, which AirPlay often holds on a Mac: use `PORT=5050 npm run demo` there. To connect the two, set `NEXISA_API_URL` in `website/config.js` to the server's address.
 
 Run the tests with `npm test`.
 
 ## Host the server
 
-`render.yaml` has settings for [Render](https://render.com). Any Node.js host works. You need a MongoDB database, such as MongoDB Atlas. Then put the server's address in `docs/app/config.js`.
+`render.yaml` has settings for [Render](https://render.com). Any Node.js host works. You need a MongoDB database, such as MongoDB Atlas. Then put the server's address in `website/config.js`.
 
 | Variable | Purpose | Default |
 |---|---|---|
@@ -57,7 +57,7 @@ Run the tests with `npm test`.
 | `POST /api/contact/create-contact` | `fullName`, `email`, `subject`, `message` |
 | `GET /healthz` | None. Says whether the database is connected |
 
-The rules are in `Server/validation.js`. The website uses a copy, `docs/app/validation.js`. A test fails if they differ.
+The rules are in `Server/validation.js`. The website uses a copy, `website/validation.js`. A test fails if they differ.
 
 ## Limits
 
